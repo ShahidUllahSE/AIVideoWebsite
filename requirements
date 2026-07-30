@@ -1,0 +1,645 @@
+
+
+
+ 
+
+AI-Powered Social Media Video Editing Web Application — MVP
+Client: Raymond Maas
+Developer: Global Web Builders
+Project Type: Web-Based Minimum Viable Product
+Development Cost: $3,000
+Estimated Development Timeline: 8-10 Weeks
+
+1.	Project Overview
+The project involves the design and development of a responsive web-based application that uses artificial intelligence and third-party video-processing APIs to automatically edit videos for social media.
+Users will be able to upload raw video footage, select an editing style, enable optional editing features and receive an automatically edited video.
+The application will support both:
+•	Videos containing speech or dialogue
+•	Videos without speech, including ASMR, unboxing and product-focused content
+The MVP will use existing third-party AI and video-rendering APIs. Custom artificial-intelligence model development or training is not included.
+
+2.	Project Objective
+The objective of the MVP is to create a simple and functional AI-powered video-editing platform where users can:
+1.	Create an account.
+2.	Select a subscription plan.
+3.	Upload a video.
+4.	Select an editing mode.
+5.	Enable or disable editing options.
+6.	Submit the video for AI processing.
+7.	Track the processing status.
+8.	Preview the completed video.
+9.	Download the edited video.
+10.	View previously processed videos.
+
+3.	Application Type
+
+The project will be developed as a responsive web application. The application will be accessible through:
+•	Desktop computers
+•	Laptops
+•	Tablets
+•	Mobile web browsers
+Native Android and iOS applications are not included.
+
+4.	User Authentication
+The application will include the following account features:
+•	User registration
+•	Email and password login
+•	User logout
+•	Email verification
+•	Forgot-password functionality
+•	Password reset
+•	Basic user profile
+•	Account settings
+Users will only be able to access their own projects and processed videos.
+Social login through Google, Apple, Facebook or other providers is not included in the MVP.
+
+5.	Subscription Plans
+The application will include the following monthly subscription plans:
+
+Plan	Monthly Price	Included Edits
+Basic	$20	50 edits
+Standard	$40	100 edits
+Pro	$49	200 edits
+Unlimited	$99	Unlimited edits under fair-use conditions
+
+
+
+
+The subscription module will include:
+•	Subscription checkout
+•	Plan selection
+
+•	Plan upgrade
+•	Plan downgrade
+•	Subscription cancellation
+•	Current-plan display
+•	Remaining-edit display
+•	Billing-status display
+•	Edit-credit tracking
+Stripe will be used as the proposed payment gateway.
+One edit will be deducted after a video has been successfully processed. Failed video-processing attempts will not deduct an edit.
+The Unlimited plan will be subject to reasonable usage restrictions defined by the client, such as maximum video duration, maximum file size and maximum simultaneous processing requests.
+
+6.	User Dashboard
+The user dashboard will display:
+•	Current subscription plan
+•	Remaining edits
+•	Upload-video button
+•	Recent video projects
+•	Videos currently being processed
+•	Completed videos
+•	Failed video jobs
+•	Account settings
+•	Subscription settings Each project will display:
+•	Video thumbnail
+•	Project title
+•	Original filename
+•	Selected editing mode
+•	Upload date
+•	Processing status
+•	Preview button
+•	Download button
+•	Delete button
+•	Retry option for eligible failed jobs
+
+
+
+
+7.	Video Upload
+Users will be able to upload videos directly through the web application.
+
+The upload feature will include:
+•	Drag-and-drop upload
+•	Manual file selection
+•	Upload progress indicator
+•	Supported-format validation
+•	File-size validation
+•	Video-duration validation
+•	Upload-failure handling
+•	Upload cancellation where technically supported
+
+Supported MVP Formats
+•	MP4
+•	MOV
+•	WebM
+
+Proposed MVP Limits
+•	Maximum upload size: 2 GB
+•	Maximum source-video duration: 20 minutes
+•	Maximum output resolution: 1080p
+•	One source video per editing project
+Final limitations may depend on the selected third-party processing APIs.
+
+8.	Video Project Creation
+After uploading a video, the user will create a video-editing project. Each project will include:
+•	Project title
+•	Original filename
+•	Uploaded video
+•	Selected editing mode
+•	Selected editing options
+•	Output aspect ratio
+•	Processing status
+•	Generated video title
+•	Generated output filename
+•	Edited video preview
+•	Downloadable video file
+
+
+
+
+The project will move through statuses such as:
+•	Uploaded
+•	Queued
+
+•	Analyzing
+•	Preparing edit
+•	Rendering
+•	Completed
+•	Failed
+
+9.	Automatic Editing Modes
+The MVP will include the following automatic editing modes.
+
+9.1	Talking-Head Editing Mode
+This mode will be designed for videos containing speech.
+The system will use speech-to-text and video-processing APIs to:
+•	Generate a transcript
+•	Detect speech timestamps
+•	Detect long pauses
+•	Remove or shorten silence
+•	Create automatic jump cuts
+•	Preserve sentence continuity
+•	Generate basic captions
+•	Apply optional zoom effects
+•	Produce a shorter social-media-ready video
+Silence-removal sensitivity may be provided through preset options such as:
+•	Light
+•	Medium
+•	Aggressive
+
+9.2	Rapid-Cut Editing Mode
+This mode will create a faster-paced video suitable for short-form social-media content. The system will use available video and audio analysis to identify:
+•	Scene changes
+•	Visual activity
+•	Movement changes
+•	Audio peaks
+•	Inactive sections
+•	Important actions
+•	Changes in video intensity The application will then attempt to:
+•	Remove inactive sections
+•	Shorten slower sections
+•	Preserve visually active moments
+•	Create shorter clips
+
+•	Generate faster cuts
+•	Apply basic transitions where supported
+•	Apply optional playback-speed changes
+Users will be able to choose from preset pacing levels such as:
+•	Normal
+•	Fast
+•	Very Fast
+
+9.3	ASMR and Unboxing Editing Mode
+This mode will be designed for videos that may not contain speech or a transcript. The system will use visual and audio analysis to detect available information such as:
+•	Product interaction
+•	Hand movement
+•	Packaging movement
+•	Scene changes
+•	Product-reveal moments
+•	Audio intensity
+•	Sound peaks
+•	Visually inactive sections
+•	Repeated actions
+•	Changes in movement The system will attempt to:
+•	Preserve important product interactions
+•	Preserve relevant original sounds
+•	Keep product-reveal moments
+•	Remove inactive footage
+•	Shorten repetitive sections
+•	Create cuts based on sound and visual movement
+•	Apply optional zoom and speed effects
+The ASMR and unboxing mode will be an AI-assisted preset.
+The system will not guarantee perfect identification of every ASMR sound, product or important action.
+
+
+
+
+10.	Editing Options and Toggles
+Users will be able to enable or disable the following editing options before submitting a video.
+
+10.1	Automatic Keyframing
+
+For the MVP, automatic keyframing will use predefined visual effects. Available effects may include:
+•	Slow zoom in
+•	Slow zoom out
+•	Speaker punch-in
+•	Product-reveal zoom
+•	Basic subject recentering
+•	Basic pan movement where supported
+This feature will not include a manual keyframe editor or frame-by-frame animation controls.
+
+10.2	Speed-Ramp Editing
+For the MVP, speed ramping will be implemented through segment-based playback-speed changes.
+Example behavior may include:
+•	Important moments remain at normal speed
+•	Inactive sections are accelerated
+•	Product-reveal moments return to normal speed
+•	Slow or unnecessary sections are removed
+•	High-activity moments receive faster cuts Available settings may include:
+•	Off
+•	Light
+•	Medium
+•	Aggressive
+Smooth cinematic optical-flow speed ramping is not included unless directly supported by the selected rendering API.
+
+10.3	Rapid Cuts
+Users will be able to enable or disable rapid cutting.
+The selected intensity will control how aggressively the system shortens or removes slower sections.
+Available settings may include:
+•	Off
+•	Normal
+•	Fast
+•	Very Fast
+
+10.4	Automatic Captions
+For videos containing speech, users will be able to:
+
+•	Enable or disable captions
+•	Generate captions from the transcript
+•	Select a basic caption position
+•	Use one standard MVP caption design
+A custom caption editor, advanced word animations, custom fonts and reusable caption templates are not included.
+
+10.5	Original Audio
+Users will be able to:
+•	Keep the original audio
+•	Mute the original audio
+•	Preserve important sounds in ASMR/unboxing mode
+•	Apply basic audio normalization where supported
+Advanced audio mixing and professional sound cleanup are not included.
+
+10.6	Output Aspect Ratio
+Users will be able to select:
+•	9:16 vertical format
+•	1:1 square format
+•	16:9 landscape format
+The default format will be 9:16 for TikTok, Instagram Reels and YouTube Shorts.
+
+11.	AI Video Analysis
+The application will use third-party AI services to analyze uploaded videos. Depending on the selected editing mode, the system may analyze:
+•	Spoken words
+•	Speech timestamps
+•	Silence
+•	Scenes
+•	Shot changes
+•	Visible objects
+•	Products
+•	Visible text
+•	Visual movement
+•	Hand movement
+•	Product interaction
+•	Audio peaks
+•	Audio intensity
+•	Important moments
+•	Inactive sections
+The application will convert the available analysis into video-editing instructions.
+
+The accuracy and availability of the analysis will depend on the selected third-party services.
+
+12.	Editing Decision Workflow
+The application backend will create a basic Edit Decision List using the results returned by the AI services.
+The Edit Decision List may contain:
+•	Segment start time
+•	Segment end time
+•	Keep instruction
+•	Remove instruction
+•	Playback-speed instruction
+•	Zoom instruction
+•	Caption instruction
+•	Transition instruction
+•	Output-position instruction
+The editing workflow will use predefined rules and presets.
+Custom machine-learning models and human-level creative editing decisions are not included.
+
+13.	Video Rendering
+After the video analysis is completed, the application will send the editing instructions to a third-party video-rendering API.
+The rendering workflow may include:
+•	Trimming video segments
+•	Removing unwanted segments
+•	Joining selected segments
+•	Adjusting playback speed
+•	Adding captions
+•	Applying basic zoom effects
+•	Applying basic transitions
+•	Resizing the video
+•	Preserving or muting audio
+•	Exporting the final video
+The final output will be delivered as an MP4 video suitable for web playback and social-media use.
+The MVP output resolution will be up to 1080p, depending on the selected rendering service.
+
+14.	Automatic Video Naming
+The application will use available AI analysis to generate a suggested video title and output filename.
+
+The naming system may use:
+•	Product information
+•	Visible brand information
+•	Detected objects
+•	Visible text
+•	Transcript content
+•	Content category
+•	Editing style
+•	General audio context Example title:
+Wireless Headphones ASMR Unboxing
+Example filename:
+wireless-headphones-asmr-unboxing.mp4
+Users will be able to edit the generated project title before downloading the video. Exact product, brand, song or audio identification is not guaranteed.
+15.	Video Preview and Download
+After successful processing, users will be able to:
+•	Preview the edited video in the browser
+•	View the generated video title
+•	Edit the generated title
+•	Download the final MP4
+•	View the selected editing options
+•	Delete the video project
+•	Access the completed video from project history A full manual video-editing timeline is not included.
+16.	Processing Status and Error Handling
+The application will display the current processing status to the user. Statuses may include:
+•	Uploading
+•	Uploaded
+•	Queued
+•	Analyzing
+•	Creating edit
+•	Rendering
+•	Completed
+•	Failed
+
+The system will include basic handling for:
+•	Upload failures
+•	Invalid files
+•	Unsupported video formats
+•	API-processing failures
+•	Rendering failures
+•	Processing timeouts
+•	Duplicate requests
+•	Failed-payment status
+•	Expired or unavailable edit credits
+Users will be able to retry eligible failed processing jobs.
+
+17.	Proposed Third-Party APIs
+The final APIs will be selected after technical testing and client approval.
+
+17.1	Speech-to-Text API
+A speech-to-text service will be used for:
+•	Transcription
+•	Word-level timestamps
+•	Speech detection
+•	Caption generation
+•	Silence identification
+
+
+Possible providers:
+•	Deepgram
+•	AssemblyAI
+•	Google Speech-to-Text
+
+17.2	Video and Audio Understanding API
+A video-understanding service will be used for:
+•	Visual-content analysis
+•	Scene detection
+•	Movement analysis
+•	Product understanding
+•	Object detection
+•	Audio and activity analysis
+•	Identification of important moments Possible providers:
+•	Twelve Labs
+•	Google Gemini
+
+•	Azure AI Video Indexer
+The final provider will depend on testing with actual client videos.
+
+17.3	Video-Rendering API
+A rendering service will be used for:
+•	Video trimming
+•	Joining video segments
+•	Playback-speed changes
+•	Caption overlays
+•	Zoom effects
+•	Aspect-ratio conversion
+•	Basic transitions
+•	Final MP4 rendering Possible providers:
+•	Shotstack
+•	Creatomate
+
+17.4	AI Naming Service
+An AI language or multimodal service will be used to:
+•	Identify the general product or subject
+•	Classify the content
+•	Generate a video title
+•	Generate a sanitized output filename
+Google Gemini or a similar approved provider may be used.
+
+17.5	Payment Integration
+Stripe will be used for:
+•	Subscription checkout
+•	Plan activation
+•	Subscription upgrades
+•	Subscription downgrades
+•	Subscription cancellation
+•	Billing portal access
+•	Payment-status synchronization
+
+18.	Development Deliverables
+The development scope will include:
+1.	Responsive web-application interface
+2.	User registration
+3.	User login and logout
+
+4.	Email verification
+5.	Forgot-password and password-reset functionality
+6.	Basic user profile
+7.	User dashboard
+8.	Subscription-plan interface
+9.	Stripe subscription integration
+10.	Edit-credit tracking
+11.	Video upload interface
+12.	Upload validation
+13.	Video-project creation
+14.	Talking-head editing mode
+15.	Rapid-cut editing mode
+16.	ASMR/unboxing editing mode
+17.	Automatic keyframe presets
+18.	Segment-based speed-ramp presets
+19.	Rapid-cut intensity settings
+20.	Basic automatic captions
+21.	Original-audio options
+22.	Three output aspect ratios
+23.	AI video-analysis integration
+24.	Speech-to-text integration
+25.	Editing-decision workflow
+26.	Video-rendering API integration
+27.	AI-generated video title
+28.	AI-generated output filename
+29.	Processing-status tracking
+30.	Completed-video preview
+31.	Edited-video download
+32.	User project history
+33.	Basic processing-error handling
+34.	Responsive mobile-browser layout
+35.	Source-code delivery
+36.	Basic technical setup documentation
+
+19.	Items Not Included
+The following are not included in the $3,000 MVP development scope:
+•	Native Android application
+•	Native iOS application
+•	Desktop application
+•	Administration panel
+•	Cloud infrastructure setup
+•	Cloud-server management
+•	Cloud-storage setup
+•	DevOps services
+•	Infrastructure monitoring
+•	Server scaling
+•	Deployment management
+•	Ongoing hosting support
+•	Full browser-based video editor
+•	Manual editing timeline
+
+•	Drag-and-drop timeline controls
+•	Frame-by-frame editing
+•	Manual keyframe controls
+•	Custom AI model development
+•	Custom AI model training
+•	Advanced optical-flow speed ramping
+•	Human-level editing guarantees
+•	Advanced cinematic effects
+•	Advanced transitions
+•	Professional color grading
+•	Automatic B-roll generation
+•	Stock-footage integration
+•	Licensed music library
+•	Music-recognition licensing
+•	Multicamera podcast editing
+•	Automatic camera switching
+•	Repeated-take detection
+•	Profanity filtering
+•	Automatic YouTube chapters
+•	Direct social-media publishing
+•	Team workspaces
+•	Collaboration functionality
+•	White-label reseller functionality
+•	Public API
+•	Bulk video processing
+•	4K optimization
+•	Live video editing
+•	Human review of generated videos
+•	Advanced analytics
+•	Custom caption-template builder
+•	Third-party API costs
+•	Video-rendering costs
+•	Payment-gateway fees
+•	Ongoing maintenance
+•	Unlimited revisions
+Any excluded feature can be proposed and quoted separately as an additional development phase or service.
+
+20.	Client Requirements
+The client will provide:
+•	Application name
+•	Logo and branding assets
+•	Preferred colors and design references
+•	Stripe account
+•	Required third-party API accounts
+•	API keys and credentials
+•	Sample talking-head videos
+•	Sample ASMR/unboxing videos
+•	Sample rapid-cut videos
+
+•	Subscription-plan confirmation
+•	Final definition of one edit
+•	Fair-use rules for the Unlimited plan
+•	Final upload-duration limits
+•	Final file-size limits
+•	Legal pages and policies where required
+•	Consolidated project feedback
+The client will be responsible for all third-party API and service costs.
+
+21.	Technical Proof of Concept
+Before completing the full application workflow, a limited technical proof of concept will be conducted using client-provided sample videos.
+The proof of concept will test:
+•	Speech transcription
+•	Silence-based cuts
+•	Basic captions
+•	Visual and sound-based analysis
+•	ASMR/unboxing segment detection
+•	Basic rapid cuts
+•	Preset zoom effects
+•	Segment-based speed changes
+•	Video rendering
+•	AI-generated title and filename
+The proof of concept will determine the quality and limitations of the selected APIs. Features that cannot be achieved through the selected APIs may require:
+•	A different API provider
+•	A revised implementation
+•	Additional development
+•	Custom AI development
+•	A separate quotation
+
+22.	Acceptance Criteria
+The MVP will be considered complete when:
+1.	Users can register and log in.
+2.	Users can reset their password.
+3.	Users can view the available subscription plans.
+4.	Users can complete a subscription checkout.
+5.	Users can view their remaining edits.
+6.	Users can upload a supported video.
+7.	Users can select an editing mode.
+8.	Users can enable or disable available editing options.
+9.	The uploaded video can be submitted to the selected AI services.
+10.	The application can generate basic editing instructions.
+
+11.	The rendering API can generate an edited MP4.
+12.	Users can view the processing status.
+13.	Users can preview completed videos.
+14.	Users can download completed videos.
+15.	The application can generate a suggested title and filename.
+16.	Successful edits are recorded against the user’s allowance.
+17.	Failed processing attempts do not incorrectly deduct an edit.
+18.	Users can view their previous video projects.
+
+23.	Development Limitations
+The application will rely on third-party AI and video-processing services. The following may vary depending on the selected providers:
+•	Editing accuracy
+•	Product recognition
+•	Sound recognition
+•	Movement detection
+•	Processing time
+•	Rendering time
+•	Output quality
+•	Maximum video size
+•	Maximum video duration
+•	Supported formats
+•	API availability
+•	API usage limits
+The MVP will provide AI-assisted automatic editing using predefined rules and API-supported functionality.
+It will not guarantee the same results as a professional human video editor.
+
+24.	Project Cost
+The total development cost for the MVP described in this Scope of Work is:
+
+$3,000
+This cost covers application design, frontend development, backend development and integration of the agreed third-party APIs.
+Third-party API usage, video rendering, payment-processing fees and any infrastructure-related services are not included.
+
+25.	Approval
+By approving this Scope of Work, both parties acknowledge that:
+
+•	The project is a limited web-based MVP.
+•	The application will consume third-party APIs.
+•	The MVP will use predefined AI-assisted editing modes.
+•	Custom AI model development is not included.
+•	A manual video-editing timeline is not included.
+•	API accuracy and output quality depend on third-party services.
+•	Features not listed in this document will require a separate quotation.
+
+
+
+
