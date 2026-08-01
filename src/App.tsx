@@ -7,6 +7,7 @@ import {
   HomePage,
   OpenAuthPage,
   PricingPage,
+  ServicesPage,
 } from '@/pages'
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
           <Route element={<AppLayout />}>
             <Route index element={<HomePage />} />
             <Route path="features" element={<FeaturesPage />} />
+            <Route path="services" element={<ServicesPage />} />
             <Route path="pricing" element={<PricingPage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="login" element={<OpenAuthPage mode="login" />} />

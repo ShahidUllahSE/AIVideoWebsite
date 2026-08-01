@@ -5,6 +5,7 @@ export const APP_VERSION = '0.0.0'
 export const ROUTES = {
   home: '/',
   features: '/features',
+  services: '/services',
   pricing: '/pricing',
   about: '/about',
   login: '/login',
@@ -12,11 +13,12 @@ export const ROUTES = {
   how: '/#how',
   tools: '/#tools',
   pricingAnchor: '/#pricing',
+  servicesAnchor: '/#services',
 } as const
 
 export const NAV_LINKS = [
   { label: 'Features', to: ROUTES.features },
-  { label: 'Services', to: '/#services' },
+  { label: 'Services', to: ROUTES.services },
   { label: 'Modes', to: ROUTES.tools },
   { label: 'How it works', to: ROUTES.how },
   { label: 'Pricing', to: ROUTES.pricing },
@@ -140,27 +142,69 @@ export const PIPELINE_STEPS = [
 
 export const AI_SERVICES = [
   {
+    id: 'speech',
     title: 'Speech analysis',
     text: 'Transcripts, word timestamps, pause detection, and silence-based jump cuts.',
+    details: [
+      'Speech-to-text with word-level timing',
+      'Silence and pause detection',
+      'Automatic jump cuts for talking-head',
+      'Foundation for captions and naming',
+    ],
   },
   {
+    id: 'motion',
     title: 'Scene & motion AI',
     text: 'Detects activity, scene changes, and peaks to drive rapid-cut pacing.',
+    details: [
+      'Scene-change and motion cues',
+      'Audio-peak aware pacing',
+      'Presets from normal to very fast',
+      'Built for Reels and Shorts energy',
+    ],
   },
   {
+    id: 'asmr',
     title: 'ASMR & product cues',
     text: 'Keeps reveals, hand motion, and important sounds for unboxing footage.',
+    details: [
+      'Hand and packaging motion cues',
+      'Sound-peak preservation',
+      'Reveal-moment emphasis',
+      'Works without relying on dialogue',
+    ],
   },
   {
+    id: 'captions',
     title: 'Auto captions',
     text: 'Optional captions from speech with a standard social-ready style.',
+    details: [
+      'Generated from speech analysis',
+      'Clean MVP caption style',
+      'Toggle on or off per job',
+      'Ready for vertical social video',
+    ],
   },
   {
+    id: 'naming',
     title: 'Smart naming',
     text: 'AI suggests a video title and clean output filename you can edit.',
+    details: [
+      'Suggested title from content',
+      'Clean download filename',
+      'Editable before export',
+      'Keeps projects organized',
+    ],
   },
   {
+    id: 'render',
     title: 'Render & export',
     text: 'Applies cuts, zooms, speed, and framing, then delivers downloadable MP4.',
+    details: [
+      'Applies cuts, zooms, and speed',
+      'Aspect ratios: 9:16, 1:1, 16:9',
+      'Up to 1080p social-ready MP4',
+      'Preview before you download',
+    ],
   },
 ] as const
