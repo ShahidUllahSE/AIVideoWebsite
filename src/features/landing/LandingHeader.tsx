@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import styled from 'styled-components'
 import { Button, Container } from '@/components/ui'
+import { useAuth } from '@/context/AuthContext'
 import { useAuthModal } from '@/features/auth'
 import { APP_NAME, NAV_LINKS, ROUTES } from '@/constants'
 
@@ -86,6 +87,25 @@ const LoginButton = styled.button`
   background: none;
   cursor: pointer;
   font-family: inherit;
+  text-decoration: none;
+  align-items: center;
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
+    display: inline-flex;
+  }
+
+  &:hover {
+    opacity: 0.85;
+  }
+`
+
+const LoginLink = styled(Link)`
+  display: none;
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: inherit;
+  padding: 0.55rem 0.75rem;
+  align-items: center;
 
   @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
     display: inline-flex;
@@ -99,6 +119,7 @@ const LoginButton = styled.button`
 export function LandingHeader() {
   const { pathname } = useLocation()
   const { openAuth } = useAuthModal()
+  const { user, logout } = useAuth()
   const isHome = pathname === ROUTES.home
   const [scrolled, setScrolled] = useState(false)
   const solid = !isHome || scrolled
@@ -126,12 +147,26 @@ export function LandingHeader() {
           ))}
         </Nav>
         <Actions>
-          <LoginButton type="button" onClick={() => openAuth('login')}>
-            Sign in
-          </LoginButton>
-          <Button type="button" onClick={() => openAuth('register')}>
-            Get started
-          </Button>
+          {user ? (
+            <>
+              <LoginLink to={ROUTES.dashboard}>Dashboard</LoginLink>
+              <Button as={Link} to={ROUTES.newProject}>
+                Upload
+              </Button>
+              <Button type="button" $variant="ghost" onClick={() => void logout()}>
+                Sign out
+              </Button>
+            </>
+          ) : (
+            <>
+              <LoginButton type="button" onClick={() => openAuth('login')}>
+                Sign in
+              </LoginButton>
+              <Button type="button" onClick={() => openAuth('register')}>
+                Get started
+              </Button>
+            </>
+          )}
         </Actions>
       </Inner>
     </HeaderRoot>

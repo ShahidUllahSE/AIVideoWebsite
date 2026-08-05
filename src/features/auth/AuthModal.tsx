@@ -1,7 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import styled, { keyframes } from 'styled-components'
 import { Button } from '@/components/ui'
-import { APP_NAME } from '@/constants'
+import { useAuth } from '@/context/AuthContext'
+import { APP_NAME, ROUTES } from '@/constants'
 import { useAuthModal } from './AuthModalContext'
 
 const fadeIn = keyframes`
@@ -109,11 +111,24 @@ const Submit = styled(Button)`
   margin-top: ${({ theme }) => theme.space.sm};
 `
 
-const Footer = styled.p`
+const Footer = styled.div`
   margin-top: ${({ theme }) => theme.space.lg};
   font-size: ${({ theme }) => theme.fontSizes.sm};
   color: ${({ theme }) => theme.colors.textMuted};
   text-align: center;
+  display: grid;
+  gap: ${({ theme }) => theme.space.sm};
+`
+
+const Forgot = styled(Link)`
+  color: ${({ theme }) => theme.colors.primary};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+`
+
+const ErrorMsg = styled.p`
+  color: ${({ theme }) => theme.colors.error};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  margin-bottom: ${({ theme }) => theme.space.md};
 `
 
 const Switch = styled.button`
@@ -132,6 +147,10 @@ const Switch = styled.button`
 
 export function AuthModal() {
   const { mode, isOpen, closeAuth, switchMode } = useAuthModal()
+  const { login, register } = useAuth()
+  const navigate = useNavigate()
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     if (!isOpen) return
@@ -143,6 +162,7 @@ export function AuthModal() {
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKeyDown)
+    setError('')
 
     return () => {
       document.body.style.overflow = previousOverflow
@@ -153,6 +173,29 @@ export function AuthModal() {
   if (!isOpen || !mode) return null
 
   const isLogin = mode === 'login'
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setBusy(true)
+    setError('')
+    const data = new FormData(event.currentTarget)
+    const email = String(data.get('email') ?? '')
+    const password = String(data.get('password') ?? '')
+    const name = String(data.get('name') ?? '')
+    try {
+      if (isLogin) {
+        await login(email, password)
+      } else {
+        await register(name, email, password)
+      }
+      closeAuth()
+      navigate(ROUTES.dashboard)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Authentication failed.')
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
     <Overlay
@@ -177,12 +220,8 @@ export function AuthModal() {
             ? 'Access your projects, remaining edits, and exports.'
             : 'Start uploading and editing social-ready video.'}
         </Lead>
-        <Form
-          onSubmit={(event) => {
-            event.preventDefault()
-            closeAuth()
-          }}
-        >
+        {error && <ErrorMsg>{error}</ErrorMsg>}
+        <Form onSubmit={(e) => void onSubmit(e)}>
           {!isLogin && (
             <Field>
               Name
@@ -206,20 +245,26 @@ export function AuthModal() {
               name="password"
               placeholder="••••••••"
               required
+              minLength={6}
               autoComplete={isLogin ? 'current-password' : 'new-password'}
             />
           </Field>
-          <Submit type="submit">
-            {isLogin ? 'Sign in' : 'Create account'}
+          <Submit type="submit" disabled={busy}>
+            {busy ? 'Please wait…' : isLogin ? 'Sign in' : 'Create account'}
           </Submit>
         </Form>
         <Footer>
           {isLogin ? (
             <>
-              New here?{' '}
-              <Switch type="button" onClick={() => switchMode('register')}>
-                Create an account
-              </Switch>
+              <div>
+                New here?{' '}
+                <Switch type="button" onClick={() => switchMode('register')}>
+                  Create an account
+                </Switch>
+              </div>
+              <Forgot to={ROUTES.forgotPassword} onClick={closeAuth}>
+                Forgot password?
+              </Forgot>
             </>
           ) : (
             <>

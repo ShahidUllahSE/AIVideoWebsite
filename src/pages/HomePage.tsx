@@ -1,11 +1,9 @@
 import {
   AiServices,
   Benefits,
-  EditingOptions,
   FinalCta,
   Hero,
   HowItWorks,
-  Pipeline,
   Pricing,
   Tools,
   TrustStrip,
@@ -19,8 +17,6 @@ export function HomePage() {
       <AiServices />
       <Tools />
       <HowItWorks />
-      <EditingOptions />
-      <Pipeline />
       <Benefits />
       <Pricing />
       <FinalCta />

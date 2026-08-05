@@ -1,62 +1,60 @@
+import { Link } from 'react-router-dom'
 import styled from 'styled-components'
-import { Container } from '@/components/ui'
+import { Button, Container } from '@/components/ui'
+import { ROUTES } from '@/constants'
 import serviceSpeech from '@/assets/landing/service-speech.jpg'
 import serviceMotion from '@/assets/landing/service-motion.jpg'
 import serviceAsmr from '@/assets/landing/service-asmr.jpg'
-import serviceCaptions from '@/assets/landing/service-captions.jpg'
-import serviceNaming from '@/assets/landing/service-naming.jpg'
-import serviceRender from '@/assets/landing/service-render.jpg'
 
-const SERVICES = [
+/** Short home teaser only — full catalog lives on /services */
+const TEASERS = [
   {
     title: 'Speech analysis',
-    text: 'Transcripts, word timestamps, pause detection, and silence-based jump cuts.',
+    text: 'Jump cuts and silence removal for talking-head clips.',
     image: serviceSpeech,
-    alt: 'AI timeline showing speech waveform and transcript next to talking-head footage',
+    alt: 'AI speech timeline and waveform',
   },
   {
     title: 'Scene & motion AI',
-    text: 'Detects activity, scene changes, and peaks to drive rapid-cut pacing.',
+    text: 'Faster pacing from scene changes and audio peaks.',
     image: serviceMotion,
-    alt: 'Film-strip timeline with purple markers on motion peaks for rapid cuts',
+    alt: 'Motion markers on a rapid-cut timeline',
   },
   {
     title: 'ASMR & product cues',
-    text: 'Keeps reveals, hand motion, and important sounds for unboxing footage.',
+    text: 'Keeps reveals and textures when dialogue is thin.',
     image: serviceAsmr,
-    alt: 'Hands unboxing a product with AI motion and sound-peak overlays',
-  },
-  {
-    title: 'Auto captions',
-    text: 'Optional captions from speech with a standard social-ready style.',
-    image: serviceCaptions,
-    alt: 'Phone preview of a vertical video with burned-in captions',
-  },
-  {
-    title: 'Smart naming',
-    text: 'AI suggests a video title and clean output filename you can edit.',
-    image: serviceNaming,
-    alt: 'Editor panel suggesting an AI video title and filename',
-  },
-  {
-    title: 'Render & export',
-    text: 'Applies cuts, zooms, speed, and framing, then delivers downloadable MP4.',
-    image: serviceRender,
-    alt: 'Export complete screen with downloadable social-ready MP4',
+    alt: 'Product unboxing with motion cues',
   },
 ] as const
 
 const Section = styled.section`
   padding: ${({ theme }) => `${theme.space['3xl']} 0`};
   background:
-    radial-gradient(ellipse 80% 50% at 10% 0%, ${({ theme }) => theme.colors.primarySoft} 0%, transparent 55%),
+    radial-gradient(
+      ellipse 80% 50% at 10% 0%,
+      ${({ theme }) => theme.colors.primarySoft} 0%,
+      transparent 55%
+    ),
     ${({ theme }) => theme.colors.surface};
   border-block: 1px solid ${({ theme }) => theme.colors.border};
 `
 
 const Header = styled.div`
-  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.space.lg};
   margin-bottom: ${({ theme }) => theme.space['2xl']};
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+`
+
+const Copy = styled.div`
+  max-width: 36rem;
 `
 
 const Eyebrow = styled.p`
@@ -83,10 +81,6 @@ const Grid = styled.div`
   gap: ${({ theme }) => theme.space.lg};
 
   @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (min-width: ${({ theme }) => theme.breakpoints.lg}) {
     grid-template-columns: repeat(3, 1fr);
   }
 `
@@ -98,12 +92,10 @@ const Card = styled.article`
   background: ${({ theme }) => theme.colors.background};
   transition:
     transform ${({ theme }) => theme.transitions.normal},
-    box-shadow ${({ theme }) => theme.transitions.normal},
-    border-color ${({ theme }) => theme.transitions.fast};
+    box-shadow ${({ theme }) => theme.transitions.normal};
 
   &:hover {
     transform: translateY(-4px);
-    border-color: ${({ theme }) => theme.colors.primaryMuted};
     box-shadow: ${({ theme }) => theme.shadows.md};
   }
 
@@ -129,22 +121,6 @@ const Body = styled.div`
   padding: ${({ theme }) => `${theme.space.lg} ${theme.space.xl} ${theme.space.xl}`};
 `
 
-const Index = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.25rem;
-  height: 2.25rem;
-  margin-bottom: ${({ theme }) => theme.space.md};
-  padding: 0 0.55rem;
-  border-radius: ${({ theme }) => theme.radii.md};
-  background: ${({ theme }) => theme.colors.primarySoft};
-  color: ${({ theme }) => theme.colors.primary};
-  font-family: ${({ theme }) => theme.fonts.mono};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
-`
-
 const CardTitle = styled.h3`
   font-size: ${({ theme }) => theme.fontSizes.xl};
   margin-bottom: ${({ theme }) => theme.space.sm};
@@ -161,23 +137,27 @@ export function AiServices() {
     <Section id="services">
       <Container>
         <Header>
-          <Eyebrow>AI services</Eyebrow>
-          <Title>What the AI actually does for your video</Title>
-          <Lead>
-            From analysis to export — speech, motion, captions, naming, and
-            rendering, shown the way they appear in the product.
-          </Lead>
+          <Copy>
+            <Eyebrow>AI services</Eyebrow>
+            <Title>How the engine reads your footage</Title>
+            <Lead>
+              Speech, motion, and product cues power the cut — then captions,
+              naming, and export finish the job.
+            </Lead>
+          </Copy>
+          <Button as={Link} to={ROUTES.services} $variant="secondary">
+            See all services
+          </Button>
         </Header>
         <Grid>
-          {SERVICES.map((service, index) => (
-            <Card key={service.title}>
+          {TEASERS.map((item) => (
+            <Card key={item.title}>
               <Photo>
-                <img src={service.image} alt={service.alt} />
+                <img src={item.image} alt={item.alt} />
               </Photo>
               <Body>
-                <Index>0{index + 1}</Index>
-                <CardTitle>{service.title}</CardTitle>
-                <CardText>{service.text}</CardText>
+                <CardTitle>{item.title}</CardTitle>
+                <CardText>{item.text}</CardText>
               </Body>
             </Card>
           ))}
