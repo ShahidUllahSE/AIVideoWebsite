@@ -96,7 +96,7 @@ export function LandingFooter() {
           <Links>
             <NavItem to={ROUTES.features}>Features</NavItem>
             <NavItem to={ROUTES.services}>Services</NavItem>
-            <NavItem to={ROUTES.tools}>Modes</NavItem>
+            <NavItem to={ROUTES.modes}>Modes</NavItem>
             <NavItem to={ROUTES.how}>How it works</NavItem>
             <NavItem to={ROUTES.pricing}>Pricing</NavItem>
             <NavItem to={ROUTES.about}>About</NavItem>

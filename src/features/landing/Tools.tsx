@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import styled, { keyframes } from 'styled-components'
 import modeTalking from '@/assets/landing/mode-talking.jpg'
 import modeRapid from '@/assets/landing/mode-rapid.jpg'
 import modeAsmr from '@/assets/landing/mode-asmr.jpg'
 import { Button, Container } from '@/components/ui'
-import { useAuthModal } from '@/features/auth'
+import { ROUTES } from '@/constants'
 
 const TOOLS = [
   {
@@ -254,18 +255,17 @@ const MediaShade = styled.div`
 
 export function Tools() {
   const [active, setActive] = useState(0)
-  const { openAuth } = useAuthModal()
   const tool = TOOLS[active]
 
   return (
     <Section id="tools">
       <Container>
         <Header>
-          <Eyebrow>Generative editing for creators</Eyebrow>
-          <Title>AI tools that unlock better cuts</Title>
+          <Eyebrow>Editing modes</Eyebrow>
+          <Title>Three modes for how you shoot</Title>
           <Lead>
-            Pick a mode built for how you shoot — then let ClipAI analyze,
-            edit, and export.
+            A quick taste of talking-head, rapid-cut, and ASMR — full compare and
+            presets live on the Modes page.
           </Lead>
         </Header>
         <Tabs>
@@ -286,12 +286,12 @@ export function Tools() {
             <ToolTitle>{tool.name}</ToolTitle>
             <ToolText>{tool.description}</ToolText>
             <Points>
-              {tool.points.map((point) => (
+              {tool.points.slice(0, 3).map((point) => (
                 <Point key={point}>{point}</Point>
               ))}
             </Points>
-            <Button type="button" onClick={() => openAuth('register')}>
-              Start exploring now
+            <Button as={Link} to={ROUTES.modes}>
+              Explore all modes
             </Button>
           </Copy>
           <Media>

@@ -1,0 +1,72 @@
+================================================================================
+ClipAI MVP — BEST API CHOICES (recommended for client)
+================================================================================
+One provider per need. Client creates these 4 accounts and shares API keys.
+
+--------------------------------------------------------------------------------
+RECOMMENDED STACK
+--------------------------------------------------------------------------------
+
+1) SPEECH-TO-TEXT .............. Deepgram
+   Work: Turns talking in the video into text with timing so we can cut silence and make captions.
+   Get: https://console.deepgram.com/
+   Docs: https://developers.deepgram.com/
+   Free: trial / free credits
+   Production: PAID per audio minute
+
+2) VIDEO UNDERSTANDING ........ Google Gemini
+   Work: Watches the video to find useful / active moments for rapid-cut and ASMR (no-speech) editing.
+   Get API key: https://aistudio.google.com/apikey
+   Docs: https://ai.google.dev/gemini-api/docs
+   Free: free tier for testing
+   Production: PAID when over free quota (tokens / usage)
+
+3) AI NAMING (title + file) ... Google Gemini  (SAME account as #2)
+   Work: Creates an automatic video title and download filename from what the video is about.
+   Get: same as #2
+   Free / production: usually small cost or free-tier
+
+4) VIDEO RENDERING ............ Shotstack
+   Work: Actually builds the final edited MP4 (cuts, join, captions, zoom, speed, export).
+   Get: https://shotstack.io/   |  app: https://dashboard.shotstack.io/
+   Docs: https://shotstack.io/docs/
+   Free: trial credits
+   Production: PAID per render
+
+5) PAYMENTS ................... Stripe  (required by project scope)
+   Why: subscriptions, upgrade/downgrade, cancel — industry standard
+   Get: https://dashboard.stripe.com/register
+   Docs: https://docs.stripe.com/billing
+   Free: test mode only
+   Production: fee on each real payment
+
+
+--------------------------------------------------------------------------------
+CLIENT ACTION (4 accounts only)
+--------------------------------------------------------------------------------
+  A. Deepgram    — speech
+  B. Google AI   — Gemini (understanding + naming)
+  C. Shotstack   — final MP4
+  D. Stripe      — plans & billing
+
+Send API keys to developer securely after signup.
+
+
+--------------------------------------------------------------------------------
+COST IN SHORT
+--------------------------------------------------------------------------------
+Testing / demo:  free trials + Stripe test mode
+Live users:      pay Deepgram (minutes) + Shotstack (renders)
+                 + Gemini (if free quota used up) + Stripe fees
+
+Largest ongoing costs: speech minutes + every video render.
+
+
+--------------------------------------------------------------------------------
+NOT RECOMMENDED FOR THIS MVP (to avoid extra cost/complexity)
+--------------------------------------------------------------------------------
+  AssemblyAI / Google STT instead of Deepgram  — fine alternatives, not needed
+  Twelve Labs / Azure instead of Gemini        — extra account, higher cost
+  Creatomate instead of Shotstack              — also good, but pick one
+  Extra LLM only for titles                    — Gemini already covers it
+================================================================================

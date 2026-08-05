@@ -5,8 +5,10 @@ import { useAuthModal } from '@/features/auth'
 import {
   AI_SERVICES,
   APP_NAME,
-  PIPELINE_STEPS,
+  DELIVERABLE_LIMITS,
+  JOB_STATUSES,
   ROUTES,
+  SERVICE_MODE_MAP,
 } from '@/constants'
 import serviceSpeech from '@/assets/landing/service-speech.jpg'
 import serviceMotion from '@/assets/landing/service-motion.jpg'
@@ -16,30 +18,12 @@ import serviceNaming from '@/assets/landing/service-naming.jpg'
 import serviceRender from '@/assets/landing/service-render.jpg'
 
 const SERVICE_IMAGES = {
-  speech: {
-    src: serviceSpeech,
-    alt: 'AI timeline showing speech waveform and transcript',
-  },
-  motion: {
-    src: serviceMotion,
-    alt: 'Film-strip timeline with markers on motion peaks',
-  },
-  asmr: {
-    src: serviceAsmr,
-    alt: 'Hands unboxing a product with AI motion overlays',
-  },
-  captions: {
-    src: serviceCaptions,
-    alt: 'Phone preview with burned-in social captions',
-  },
-  naming: {
-    src: serviceNaming,
-    alt: 'Editor panel suggesting an AI title and filename',
-  },
-  render: {
-    src: serviceRender,
-    alt: 'Export complete screen with downloadable MP4',
-  },
+  speech: serviceSpeech,
+  motion: serviceMotion,
+  asmr: serviceAsmr,
+  captions: serviceCaptions,
+  naming: serviceNaming,
+  render: serviceRender,
 } as const
 
 const Page = styled.div`
@@ -54,7 +38,7 @@ const Page = styled.div`
 `
 
 const Hero = styled.div`
-  max-width: 40rem;
+  max-width: 42rem;
   margin-bottom: ${({ theme }) => theme.space['3xl']};
 `
 
@@ -70,6 +54,8 @@ const Eyebrow = styled.p`
 const Title = styled.h1`
   font-size: clamp(2.2rem, 4vw, 3.2rem);
   margin-bottom: ${({ theme }) => theme.space.md};
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 `
 
 const Lead = styled.p`
@@ -103,42 +89,81 @@ const BlockLead = styled.p`
   color: ${({ theme }) => theme.colors.textMuted};
 `
 
-const Grid = styled.div`
+const Matrix = styled.div`
   display: grid;
-  gap: ${({ theme }) => theme.space.lg};
+  gap: ${({ theme }) => theme.space.md};
 
   @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (min-width: ${({ theme }) => theme.breakpoints.lg}) {
     grid-template-columns: repeat(3, 1fr);
   }
 `
 
-const Card = styled.article`
-  overflow: hidden;
+const MatrixCard = styled.article`
+  padding: ${({ theme }) => theme.space.xl};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radii.xl};
   background: ${({ theme }) => theme.colors.surface};
-  transition:
-    transform ${({ theme }) => theme.transitions.normal},
-    box-shadow ${({ theme }) => theme.transitions.normal},
-    border-color ${({ theme }) => theme.transitions.fast};
+`
 
-  &:hover {
-    transform: translateY(-4px);
-    border-color: ${({ theme }) => theme.colors.primaryMuted};
-    box-shadow: ${({ theme }) => theme.shadows.md};
-  }
+const MatrixMode = styled.h3`
+  font-size: ${({ theme }) => theme.fontSizes.xl};
+  margin-bottom: ${({ theme }) => theme.space.xs};
+`
 
-  &:hover img {
-    transform: scale(1.05);
+const MatrixRole = styled.p`
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  color: ${({ theme }) => theme.colors.primary};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  margin-bottom: ${({ theme }) => theme.space.md};
+`
+
+const TagList = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${({ theme }) => theme.space.sm};
+`
+
+const Tag = styled.li`
+  padding: 0.35rem 0.7rem;
+  border-radius: ${({ theme }) => theme.radii.md};
+  background: ${({ theme }) => theme.colors.primarySoft};
+  color: ${({ theme }) => theme.colors.ink};
+  font-size: ${({ theme }) => theme.fontSizes.xs};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
+`
+
+const DiveList = styled.div`
+  display: grid;
+  gap: ${({ theme }) => theme.space.xl};
+`
+
+const DiveRow = styled.article`
+  display: grid;
+  gap: ${({ theme }) => theme.space.lg};
+  align-items: center;
+  padding: ${({ theme }) => theme.space.lg};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radii.xl};
+  background: ${({ theme }) => theme.colors.surface};
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
+    grid-template-columns: 14rem 1fr;
+    gap: ${({ theme }) => theme.space.xl};
+    padding: ${({ theme }) => theme.space.xl};
+
+    &:nth-child(even) {
+      direction: rtl;
+
+      > * {
+        direction: ltr;
+      }
+    }
   }
 `
 
-const Photo = styled.div`
+const DivePhoto = styled.div`
   overflow: hidden;
+  border-radius: ${({ theme }) => theme.radii.lg};
   aspect-ratio: 4 / 3;
   background: ${({ theme }) => theme.colors.elevated};
 
@@ -146,52 +171,41 @@ const Photo = styled.div`
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    display: block;
   }
 `
 
-const Body = styled.div`
-  padding: ${({ theme }) => theme.space.xl};
-`
+const DiveBody = styled.div``
 
-const Index = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.25rem;
-  height: 2.25rem;
-  margin-bottom: ${({ theme }) => theme.space.md};
-  padding: 0 0.55rem;
-  border-radius: ${({ theme }) => theme.radii.md};
-  background: ${({ theme }) => theme.colors.primarySoft};
-  color: ${({ theme }) => theme.colors.primary};
+const DiveIndex = styled.span`
+  display: inline-block;
+  margin-bottom: ${({ theme }) => theme.space.sm};
   font-family: ${({ theme }) => theme.fonts.mono};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
+  font-size: ${({ theme }) => theme.fontSizes.xs};
+  letter-spacing: 0.08em;
+  color: ${({ theme }) => theme.colors.primary};
 `
 
-const CardTitle = styled.h3`
-  font-size: ${({ theme }) => theme.fontSizes.xl};
+const DiveTitle = styled.h3`
+  font-size: ${({ theme }) => theme.fontSizes['2xl']};
   margin-bottom: ${({ theme }) => theme.space.sm};
 `
 
-const CardText = styled.p`
+const DiveHow = styled.p`
   color: ${({ theme }) => theme.colors.textMuted};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  line-height: 1.55;
+  line-height: 1.65;
   margin-bottom: ${({ theme }) => theme.space.md};
 `
 
-const DetailList = styled.ul`
+const DivePoints = styled.ul`
   display: grid;
   gap: ${({ theme }) => theme.space.sm};
 `
 
-const Detail = styled.li`
+const DivePoint = styled.li`
   position: relative;
   padding-left: 1rem;
   font-size: ${({ theme }) => theme.fontSizes.sm};
-  color: ${({ theme }) => theme.colors.ink};
   line-height: 1.45;
 
   &::before {
@@ -206,7 +220,7 @@ const Detail = styled.li`
   }
 `
 
-const PipelineGrid = styled.ol`
+const StatusGrid = styled.ol`
   display: grid;
   gap: ${({ theme }) => theme.space.md};
   list-style: none;
@@ -214,34 +228,62 @@ const PipelineGrid = styled.ol`
   margin: 0;
 
   @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.lg}) {
+    grid-template-columns: repeat(3, 1fr);
   }
 `
 
-const PipelineCard = styled.li`
+const StatusCard = styled.li`
   padding: ${({ theme }) => theme.space.xl};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radii.xl};
   background: ${({ theme }) => theme.colors.surface};
 `
 
-const PipelineStep = styled.span`
-  display: inline-block;
-  margin-bottom: ${({ theme }) => theme.space.md};
-  font-family: ${({ theme }) => theme.fonts.mono};
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  letter-spacing: 0.08em;
-  color: ${({ theme }) => theme.colors.primary};
-`
-
-const PipelineTitle = styled.h3`
+const StatusName = styled.h3`
   font-size: ${({ theme }) => theme.fontSizes.lg};
   margin-bottom: ${({ theme }) => theme.space.sm};
 `
 
-const PipelineText = styled.p`
+const StatusText = styled.p`
   font-size: ${({ theme }) => theme.fontSizes.sm};
   color: ${({ theme }) => theme.colors.textMuted};
+  line-height: 1.55;
+`
+
+const LimitsGrid = styled.div`
+  display: grid;
+  gap: ${({ theme }) => theme.space.md};
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.lg}) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+`
+
+const LimitCard = styled.article`
+  padding: ${({ theme }) => theme.space.xl};
+  border-radius: ${({ theme }) => theme.radii.xl};
+  background: ${({ theme }) => theme.colors.navy};
+  color: ${({ theme }) => theme.colors.white};
+`
+
+const LimitTitle = styled.h3`
+  font-size: ${({ theme }) => theme.fontSizes.lg};
+  color: ${({ theme }) => theme.colors.white};
+  margin-bottom: ${({ theme }) => theme.space.sm};
+`
+
+const LimitText = styled.p`
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  color: ${({ theme }) => theme.colors.textOnDarkMuted};
+  line-height: 1.55;
 `
 
 const CtaBand = styled.div`
@@ -250,8 +292,8 @@ const CtaBand = styled.div`
   gap: ${({ theme }) => theme.space.xl};
   padding: ${({ theme }) => theme.space['2xl']};
   border-radius: ${({ theme }) => theme.radii.xl};
-  background: ${({ theme }) => theme.colors.navy};
-  color: ${({ theme }) => theme.colors.white};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  background: ${({ theme }) => theme.colors.surface};
 
   @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
     flex-direction: row;
@@ -266,12 +308,11 @@ const CtaCopy = styled.div`
 
 const CtaTitle = styled.h2`
   font-size: clamp(1.5rem, 2.5vw, 1.9rem);
-  color: ${({ theme }) => theme.colors.white};
   margin-bottom: ${({ theme }) => theme.space.sm};
 `
 
 const CtaText = styled.p`
-  color: ${({ theme }) => theme.colors.textOnDarkMuted};
+  color: ${({ theme }) => theme.colors.textMuted};
   line-height: 1.55;
 `
 
@@ -282,28 +323,6 @@ const CtaActions = styled.div`
   flex-shrink: 0;
 `
 
-const LightButton = styled(Button)`
-  background: ${({ theme }) => theme.colors.white};
-  color: ${({ theme }) => theme.colors.navy};
-  border-color: ${({ theme }) => theme.colors.white};
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.elevated};
-    border-color: ${({ theme }) => theme.colors.elevated};
-  }
-`
-
-const GhostButton = styled(Button)`
-  background: transparent;
-  color: ${({ theme }) => theme.colors.white};
-  border-color: rgba(255, 255, 255, 0.35);
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.6);
-  }
-`
-
 export function ServicesPage() {
   const { openAuth } = useAuthModal()
 
@@ -312,87 +331,129 @@ export function ServicesPage() {
       <Container>
         <Hero>
           <Eyebrow>AI services</Eyebrow>
-          <Title>What {APP_NAME} actually does to your video</Title>
+          <Title>How the {APP_NAME} engine processes every job</Title>
           <Lead>
-            From speech and motion analysis to captions, naming, and export —
-            each service is built for social-ready cuts without a manual
-            timeline.
+            This page is about what the AI does under the hood — which
+            capabilities pair with each mode, how a job moves through statuses,
+            and what comes out the other side. Modes and toggles live on
+            Features.
           </Lead>
           <Actions>
             <Button type="button" onClick={() => openAuth('register')}>
               Start editing
             </Button>
-            <Button as={Link} to={ROUTES.pricing} $variant="secondary">
-              View pricing
+            <Button as={Link} to={ROUTES.features} $variant="secondary">
+              Product features
             </Button>
           </Actions>
         </Hero>
 
         <Block>
           <BlockHeader>
-            <BlockTitle>Core AI services</BlockTitle>
+            <BlockTitle>Which services run for each mode</BlockTitle>
             <BlockLead>
-              Six capabilities that power talking-head, rapid-cut, and
-              ASMR/unboxing modes.
+              Modes pick the analysis path. Shared services finish naming and
+              export for every job.
             </BlockLead>
           </BlockHeader>
-          <Grid>
-            {AI_SERVICES.map((service, index) => {
-              const image = SERVICE_IMAGES[service.id]
-              return (
-                <Card key={service.id}>
-                  <Photo>
-                    <img src={image.src} alt={image.alt} />
-                  </Photo>
-                  <Body>
-                    <Index>0{index + 1}</Index>
-                    <CardTitle>{service.title}</CardTitle>
-                    <CardText>{service.text}</CardText>
-                    <DetailList>
-                      {service.details.map((detail) => (
-                        <Detail key={detail}>{detail}</Detail>
-                      ))}
-                    </DetailList>
-                  </Body>
-                </Card>
-              )
-            })}
-          </Grid>
+          <Matrix>
+            {SERVICE_MODE_MAP.map((row) => (
+              <MatrixCard key={row.mode}>
+                <MatrixMode>{row.mode}</MatrixMode>
+                <MatrixRole>{row.role}</MatrixRole>
+                <TagList>
+                  {row.services.map((name) => (
+                    <Tag key={name}>{name}</Tag>
+                  ))}
+                </TagList>
+              </MatrixCard>
+            ))}
+          </Matrix>
         </Block>
 
         <Block>
           <BlockHeader>
-            <BlockTitle>How jobs move through the AI</BlockTitle>
+            <BlockTitle>Deep dive: input → AI → result</BlockTitle>
             <BlockLead>
-              Every upload follows the same pipeline — analyze, edit, render.
+              Six processing capabilities. For controls you turn on per project,
+              see Features.
             </BlockLead>
           </BlockHeader>
-          <PipelineGrid>
-            {PIPELINE_STEPS.map((step, index) => (
-              <PipelineCard key={step.status}>
-                <PipelineStep>0{index + 1}</PipelineStep>
-                <PipelineTitle>{step.status}</PipelineTitle>
-                <PipelineText>{step.detail}</PipelineText>
-              </PipelineCard>
+          <DiveList>
+            {AI_SERVICES.map((service, index) => (
+              <DiveRow key={service.id}>
+                <DivePhoto>
+                  <img
+                    src={SERVICE_IMAGES[service.id]}
+                    alt=""
+                    loading="lazy"
+                  />
+                </DivePhoto>
+                <DiveBody>
+                  <DiveIndex>0{index + 1}</DiveIndex>
+                  <DiveTitle>{service.title}</DiveTitle>
+                  <DiveHow>{service.how}</DiveHow>
+                  <DivePoints>
+                    {service.details.map((point) => (
+                      <DivePoint key={point}>{point}</DivePoint>
+                    ))}
+                  </DivePoints>
+                </DiveBody>
+              </DiveRow>
             ))}
-          </PipelineGrid>
+          </DiveList>
+        </Block>
+
+        <Block>
+          <BlockHeader>
+            <BlockTitle>Job lifecycle & status meaning</BlockTitle>
+            <BlockLead>
+              Follow a project from upload to completed — or failed with a fair
+              retry path.
+            </BlockLead>
+          </BlockHeader>
+          <StatusGrid>
+            {JOB_STATUSES.map((item) => (
+              <StatusCard key={item.status}>
+                <StatusName>{item.status}</StatusName>
+                <StatusText>{item.detail}</StatusText>
+              </StatusCard>
+            ))}
+          </StatusGrid>
+        </Block>
+
+        <Block>
+          <BlockHeader>
+            <BlockTitle>Deliverables & limits</BlockTitle>
+            <BlockLead>
+              What goes in, what comes out, and how credits work on success.
+            </BlockLead>
+          </BlockHeader>
+          <LimitsGrid>
+            {DELIVERABLE_LIMITS.map((item) => (
+              <LimitCard key={item.title}>
+                <LimitTitle>{item.title}</LimitTitle>
+                <LimitText>{item.text}</LimitText>
+              </LimitCard>
+            ))}
+          </LimitsGrid>
         </Block>
 
         <CtaBand>
           <CtaCopy>
-            <CtaTitle>Ready to put these services to work?</CtaTitle>
+            <CtaTitle>Ready to process a clip?</CtaTitle>
             <CtaText>
-              Create an account, pick a plan, and turn your next raw clip into a
-              finished social-ready MP4.
+              Create an account and pick a plan — or review modes and toggles on
+              the features page.
             </CtaText>
           </CtaCopy>
           <CtaActions>
-            <LightButton type="button" onClick={() => openAuth('register')}>
+            <Button type="button" onClick={() => openAuth('register')}>
               Get started free
-            </LightButton>
-            <GhostButton as={Link} to={ROUTES.features} $variant="secondary">
-              See all features
-            </GhostButton>
+            </Button>
+            <Button as={Link} to={ROUTES.pricing} $variant="secondary">
+              View pricing
+            </Button>
           </CtaActions>
         </CtaBand>
       </Container>

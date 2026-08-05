@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom'
 import styled from 'styled-components'
 import { Button, Container } from '@/components/ui'
-import { useAuthModal } from '@/features/auth'
-import { PLANS } from '@/constants'
+import { PLANS, ROUTES } from '@/constants'
 
+/** Compact homepage teaser — full comparison lives on /pricing */
 const Section = styled.section`
   padding: ${({ theme }) => `${theme.space['3xl']} 0`};
   background: ${({ theme }) => theme.colors.surface};
@@ -10,21 +11,34 @@ const Section = styled.section`
 `
 
 const Header = styled.div`
-  text-align: center;
-  max-width: 36rem;
-  margin: 0 auto ${({ theme }) => theme.space['2xl']};
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.space.lg};
+  margin-bottom: ${({ theme }) => theme.space['2xl']};
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+`
+
+const Copy = styled.div`
+  max-width: 34rem;
 `
 
 const Eyebrow = styled.p`
+  font-family: ${({ theme }) => theme.fonts.mono};
+  font-size: ${({ theme }) => theme.fontSizes.xs};
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: ${({ theme }) => theme.colors.primary};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  font-weight: ${({ theme }) => theme.fontWeights.semibold};
   margin-bottom: ${({ theme }) => theme.space.sm};
 `
 
 const Title = styled.h2`
-  font-size: ${({ theme }) => theme.fontSizes['4xl']};
-  margin-bottom: ${({ theme }) => theme.space.md};
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  margin-bottom: ${({ theme }) => theme.space.sm};
 `
 
 const Lead = styled.p`
@@ -33,7 +47,7 @@ const Lead = styled.p`
 
 const Grid = styled.div`
   display: grid;
-  gap: ${({ theme }) => theme.space.lg};
+  gap: ${({ theme }) => theme.space.md};
 
   @media (min-width: ${({ theme }) => theme.breakpoints.md}) {
     grid-template-columns: repeat(2, 1fr);
@@ -45,9 +59,6 @@ const Grid = styled.div`
 `
 
 const Plan = styled.article<{ $featured?: boolean }>`
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.space.md};
   padding: ${({ theme }) => theme.space.xl};
   border-radius: ${({ theme }) => theme.radii.xl};
   border: 1px solid
@@ -55,19 +66,18 @@ const Plan = styled.article<{ $featured?: boolean }>`
       $featured ? theme.colors.primary : theme.colors.border};
   background: ${({ theme, $featured }) =>
     $featured ? theme.colors.primarySoft : theme.colors.background};
-  box-shadow: ${({ theme, $featured }) =>
-    $featured ? theme.shadows.md : 'none'};
 `
 
 const PlanName = styled.h3`
-  font-size: ${({ theme }) => theme.fontSizes.xl};
+  font-size: ${({ theme }) => theme.fontSizes.lg};
+  margin-bottom: ${({ theme }) => theme.space.sm};
 `
 
 const Price = styled.p`
-  font-size: ${({ theme }) => theme.fontSizes['3xl']};
+  font-size: ${({ theme }) => theme.fontSizes['2xl']};
   font-weight: ${({ theme }) => theme.fontWeights.extrabold};
   letter-spacing: -0.03em;
-  color: ${({ theme }) => theme.colors.ink};
+  margin-bottom: ${({ theme }) => theme.space.xs};
 
   span {
     font-size: ${({ theme }) => theme.fontSizes.sm};
@@ -78,37 +88,26 @@ const Price = styled.p`
 
 const Edits = styled.p`
   font-size: ${({ theme }) => theme.fontSizes.sm};
-  font-weight: ${({ theme }) => theme.fontWeights.semibold};
   color: ${({ theme }) => theme.colors.primary};
-`
-
-const Description = styled.p`
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  color: ${({ theme }) => theme.colors.textMuted};
-  margin-bottom: ${({ theme }) => theme.space.sm};
-  flex: 1;
-`
-
-const Note = styled.p`
-  margin-top: ${({ theme }) => theme.space.xl};
-  text-align: center;
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  color: ${({ theme }) => theme.colors.textMuted};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
 `
 
 export function Pricing() {
-  const { openAuth } = useAuthModal()
-
   return (
     <Section id="pricing">
       <Container>
         <Header>
-          <Eyebrow>Pricing</Eyebrow>
-          <Title>Pricing plans for every creator</Title>
-          <Lead>
-            Simple monthly plans. One edit is used only after a successful
-            render.
-          </Lead>
+          <Copy>
+            <Eyebrow>Pricing</Eyebrow>
+            <Title>Plans that scale with your output</Title>
+            <Lead>
+              Monthly edit packs. Credits only for successful renders — see full
+              details on the pricing page.
+            </Lead>
+          </Copy>
+          <Button as={Link} to={ROUTES.pricing} $variant="secondary">
+            Compare plans
+          </Button>
         </Header>
         <Grid>
           {PLANS.map((plan) => {
@@ -121,19 +120,10 @@ export function Pricing() {
                   <span>/mo</span>
                 </Price>
                 <Edits>{plan.edits}</Edits>
-                <Description>{plan.description}</Description>
-                <Button
-                  type="button"
-                  onClick={() => openAuth('register')}
-                  $variant={featured ? 'primary' : 'secondary'}
-                >
-                  Get started
-                </Button>
               </Plan>
             )
           })}
         </Grid>
-        <Note>Upgrade, downgrade, or cancel anytime. Billing via Stripe.</Note>
       </Container>
     </Section>
   )
